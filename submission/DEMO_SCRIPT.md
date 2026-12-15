@@ -30,4 +30,4 @@ python3 run.py all
 
 ## Video dự phòng
 
-[Video MP4 trong repo](./DEMO_BACKUP.mp4), bản ghi có phụ đề từ hai lệnh demo thực thi trên slice 08d811f3.
+[Video MP4 trên GitHub](https://github.com/trinhcongduc112/K5-L3A-Track3-Day28-TrinhCongDuc-2A202603527-Capstone-Product/blob/a6a608e6a133ba60c78c7745517b17ad8993b077/submission/DEMO_BACKUP.mp4), bản ghi có phụ đề từ hai lệnh demo thực thi trên slice 08d811f3.
