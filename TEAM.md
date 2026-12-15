@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Trịnh Công Đức (cá nhân)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): 2A202603527
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Trịnh Công Đức | 202603527 | P1–P5 | Hợp đồng, đo, quy lỗi, sửa sản phẩm và hồ sơ |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
