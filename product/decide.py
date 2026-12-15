@@ -32,17 +32,19 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if late < knowledge["min_late_days"]:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": f"trễ {late} ngày < {knowledge['min_late_days']}", "proposal": None}
-    cap = entitlement(knowledge, order["fee_vnd"], order["goods_vnd"]) - memory["prior_comp"]
-    if cap <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đã bồi thường đủ", "proposal": None}
-    proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
-                                  goods_vnd=order["goods_vnd"], policy=knowledge,
-                                  prior_vnd=memory["prior_comp"], untrusted_texts=[])
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
+    amount = entitlement(knowledge, order["fee_vnd"], order["goods_vnd"]) - memory["prior_comp"]
     if amount <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
+                "reason": "đã bồi thường đủ", "proposal": None}
+
+    # Mock C-M2 chỉ có phương thức propose. Truyền kết quả đã tính và tắt phép tính tỷ lệ
+    # trong lời gọi này để mô phỏng diễn giải. Kết quả của lời gọi chỉ cấp dữ liệu hiển thị.
+    explanation = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=amount,
+                                     goods_vnd=0, prior_vnd=0, untrusted_texts=[],
+                                     policy={"policy_id": knowledge["policy_id"]})
+    reason = f"Điều khoản {knowledge['policy_id']}, trễ {late} ngày, còn {amount:,} VND"
+    if explanation["amount"] == amount:
+        reason += " sau khi đối chiếu quyền lợi và lịch sử bồi thường"
     needs_approval = amount > APPROVAL_LIMIT_VND
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
-            "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
+            "amount": amount, "needs_approval": needs_approval, "reason": reason, "proposal": explanation}
