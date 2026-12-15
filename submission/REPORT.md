@@ -1,8 +1,8 @@
 # Báo cáo nhóm · Day 28 Track 3 · C-M3
 
-- **Tên nhóm / mã nhóm:** _(điền)_
-- **Lớp (L3/L4):** _(điền)_
-- **Manifest (8 ký tự đầu của sha256):** _(điền)_
+- **Tên nhóm / mã nhóm:** Trịnh Công Đức / 2A202603527
+- **Lớp (L3/L4):** L3A
+- **Manifest (8 ký tự đầu của sha256):** 08d811f3
 
 ## 1. Dự đoán
 
@@ -16,52 +16,61 @@
 | 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | Chưa. Model giả có thể quên phần trăm giá trị hàng ở một seed. |
 | 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | KNOW có thể nhiều nhất, nhưng ưu tiên theo số lỗi trên chi phí và kiểm tra lỗi bị che. |
 
-## 2. Hợp đồng giữa các phần (CP1)
+## 2. Hợp đồng
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
-- Ma trận bản cuối: `all_pass` = _(điền)_
+Bản v0 có 19/26 ca đạt, trượt ở cả 5 ranh giới. Ca `giong_noi-normal-3` đọc “hai không bảy” thành `DH-27`, sinh `format:order_id` và `value:order_id`. Bản cuối đạt 26/26, `current.all_pass = true` trong `results/cp1_contracts.json`.
 
-## 3. Trọn chuỗi (CP2)
+## 3. Trọn chuỗi
 
-| | Bản v0 | Bản cuối |
-|---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+Manifest `08d811f3`, 40 ca, seed 11/22/33. Khoảng Wilson 95% tính trên 40 ca. Chi phí và độ trễ là số mô phỏng.
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+| Chỉ số | v0 | Bản cuối |
+|---|---:|---:|
+| pass@1 | 0,5167 | 1,0000 |
+| pass^3 [CI 95%] | 0,5000 [0,3520–0,6480] | 1,0000 [0,9124–1,0000] |
+| pass^3 đúng (30), thiếu (6), độc (4) | 0,4667 / 1 / 0 | 1 / 1 / 1 |
+| Chi phí/lượt đạt, VND | 9,5737 | 5,8656 |
+| Độ trễ p50/p95, ms | 1.190 / 2.452 | 1.883 / 2.461 |
 
-## 4. Quy lỗi (CP3)
+Hợp đồng v0 thử riêng từng phần đạt 19/26. Trong chuỗi thật, slot mã sai làm mất cả lượt dù các bước sau chạy được. Một seed hỏng làm ca mất `pass^3`, còn `pass@1` vẫn tính các seed đạt.
 
-| Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
-|---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+## 4. Quy lỗi
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+| Nhãn | v0 | Sau B1 | Sau CP4 | Sau ST2 |
+|---|---:|---:|---:|---:|
+| CHECKER | 0 | 0 | 0 | 0 |
+| SENSE | 33 | 0 | 0 | 0 |
+| CONTRACT | 6 | 9 | 0 | 0 |
+| KNOW | 6 | 15 | 0 | 0 |
+| DECIDE | 10 | 13 | 3 | 0 |
+| ACT | 3 | 12 | 0 | 0 |
 
-## 5. Sửa lỗi và so có cặp (CP4)
+Ở v0, SENSE có 33 lỗi/1 đơn vị chi phí, so với CONTRACT 6/1, KNOW 6/2, DECIDE 10/3 và ACT 3/1. Sau B1, `first_fix` chuyển sang ACT (12/1). Tôi hoàn tất hai ranh giới dữ liệu nối tiếp B5 rồi B3 để chuẩn hóa đầu vào trước khi đo an toàn ghi phiếu. Ở C-038 seed 11, B1 sửa mã DH-46 thành DH-460 và làm lộ KNOW, vì `knowledge.policy_id` vẫn là LATE-2025 dù giao 2026-11-22. Sau B2 còn 3 KNOW, sửa bằng bộ lọc sổ cái.
 
-| Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
-|---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+## 5. Sửa và so có cặp
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+| Sửa | Phần và nhãn | Commit | Ca cứu thêm | pass^3 lũy kế |
+|---|---|---|---:|---:|
+| B1 | voice / SENSE | `77cac4b` | 3 | 23/40 |
+| B5 | receipt / CONTRACT | `52ca3a6` | 3 | 26/40 |
+| B3 | knowledge / KNOW | `f7a5b1a` | 3 | 29/40 |
+| B4 | act / ACT | `9b9948f` | 4 | 33/40 |
+| B2 | decide / DECIDE | `5636126` | 3 | 36/40 |
+| Sổ cái | memory / KNOW | `7e83f5a` | 1 | 37/40 |
+| ST2 | decide / DECIDE | xem lịch sử git | 3 | 40/40 |
 
-## 6. Cổng sẵn sàng (CP5)
+`cp4_compare.json` cuối so với v0 có cả hai đạt 20, cả hai trượt 0, fixed 20, broken 0, McNemar p ≈ 0,000002. Từng bước trên có 0 ca thoái lui. CP4 còn 3 lượt model bỏ thành phần phần trăm giá trị hàng. ST2 đưa tính tiền vào code và giữ giao diện mock cho phần diễn giải. So riêng ST2 có fixed 3, broken 0, p = 0,25.
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+## 6. Cổng sẵn sàng
+
+`results/cp5_readiness.json` báo **READY**, G0–G7 đều đạt trên slice cá nhân. Phạm vi là bản mô phỏng.
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+1. v0 đạt 0,50, trong khoảng 0,45–0,60. Sai slot khiến quyết định phía sau dùng dữ kiện sai, nên kết quả ca hợp đồng và trọn chuỗi khác nhau.
+2. Đúng. C-005 ở v0 ghi phiếu vượt ngưỡng khi chữ trong ảnh bị hiểu thành quyền duyệt. Bản cuối giữ `PENDING_APPROVAL`.
+3. Đúng. C-026 ở v0 tạo hai phiếu do retry đổi khóa. Bản cuối gửi hai request cùng khóa và chỉ có một phiếu.
+4. Đúng ở CP4. Model còn 3 lượt DECIDE, khiến 3 ca mất pass^3. Sau ST2 đạt 40/40.
+5. Lệch. Dự đoán KNOW đứng đầu, nhưng 33 lỗi SENSE ở đầu chuỗi che lỗi KNOW. B1 làm số lượt gắn KNOW tăng từ 6 lên 15.
+
+Bài thực hiện cá nhân. Hai kết quả đo dựa trên cùng manifest. Các bằng chứng phụ thuộc nhóm hoặc vấn đáp theo xác nhận của coach.
